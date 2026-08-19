@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://w7n3h7mxr3hl"]
+
+[ext_resource type="Texture2D" uid="uid://cjj6nuk7ujg6v" path="res://artes/Coletaveis e Efeitos/Sunnyland items/Sprites/gem/gem-1.png" id="1_m720h"]
+[ext_resource type="Texture2D" uid="uid://birwk1x3rfd5x" path="res://artes/Coletaveis e Efeitos/Sunnyland items/Sprites/gem/gem-2.png" id="2_601tw"]
+[ext_resource type="Texture2D" uid="uid://csqmfygc15xuv" path="res://artes/Coletaveis e Efeitos/Sunnyland items/Sprites/gem/gem-3.png" id="3_vwyvu"]
+[ext_resource type="Texture2D" uid="uid://cpjvlgsqfcvpq" path="res://artes/Coletaveis e Efeitos/Sunnyland items/Sprites/gem/gem-4.png" id="4_upo4x"]
+[ext_resource type="Texture2D" uid="uid://hg3wtxeojg4f" path="res://artes/Coletaveis e Efeitos/Sunnyland items/Sprites/gem/gem-5.png" id="5_utm0y"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q378t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_m720h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_601tw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_vwyvu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_upo4x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_utm0y")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8wi8e"]
+size = Vector2(13, 11.5)
+
+[node name="Area2D" type="Area2D" unique_id=1932089608]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=47062326]
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_q378t")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=254631180]
+position = Vector2(0, -1.25)
+shape = SubResource("RectangleShape2D_8wi8e")

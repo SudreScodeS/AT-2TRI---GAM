@@ -6,3 +6,6 @@ res://scripts/cereja.gd
 res://scenes/cereja.tscn
 res://scenes/inimigo.tscn
 res://scripts/placa.gd
+res://scripts/speedboost.gd
+res://scenes/speedboost.tscn
+res://scenes/casa_na_arvore.tscn

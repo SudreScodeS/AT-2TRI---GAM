@@ -35,7 +35,3 @@ func _update_animation(direction: float, pode_andar: bool) -> void:
 		animated_sprite.play("run")
 	else:
 		animated_sprite.play("idle")
-
-
-func _on_cereja_body_entered(body: Node2D) -> void:
-	pass # Replace with function body.

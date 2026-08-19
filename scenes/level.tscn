@@ -6,11 +6,14 @@
 [ext_resource type="Texture2D" uid="uid://cwlij7dxjg5we" path="res://artes/Ambiente/Decorativos/rock.png" id="4_rock"]
 [ext_resource type="Texture2D" uid="uid://bap4uf5b8ahgp" path="res://artes/Ambiente/Decorativos/pine.png" id="5_pine"]
 [ext_resource type="PackedScene" uid="uid://dm4llwt7k3v50" path="res://scenes/player.tscn" id="6_player"]
+[ext_resource type="PackedScene" uid="uid://c4dadmbuamj54" path="res://scenes/casa_na_arvore.tscn" id="6_wc255"]
 [ext_resource type="PackedScene" path="res://scenes/placa.tscn" id="7_placa"]
 [ext_resource type="PackedScene" uid="uid://dirpvn4q6s02i" path="res://scenes/cereja.tscn" id="8_cereja"]
-[ext_resource type="PackedScene" path="res://scenes/inimigo.tscn" id="9_inimigo"]
+[ext_resource type="PackedScene" uid="uid://c526ioqdthqs3" path="res://scenes/inimigo.tscn" id="9_inimigo"]
 [ext_resource type="PackedScene" path="res://scenes/killzone.tscn" id="10_killzone"]
+[ext_resource type="PackedScene" uid="uid://w7n3h7mxr3hl" path="res://scenes/speedboost.tscn" id="11_64w2a"]
 [ext_resource type="PackedScene" uid="uid://cehldju8r0g0w" path="res://scenes/hud.tscn" id="11_hud"]
+[ext_resource type="Script" uid="uid://s6pn2e54tt8t" path="res://scripts/speedboost.gd" id="12_fpun6"]
 [ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="12_pause"]
 
 [node name="Level" type="Node2D" unique_id=1324155158]
@@ -45,6 +48,9 @@ texture = ExtResource("4_rock")
 position = Vector2(1200, 127)
 texture = ExtResource("5_pine")
 
+[node name="CasaNaArvore" parent="Decoracao" unique_id=961552074 instance=ExtResource("6_wc255")]
+position = Vector2(940, 121)
+
 [node name="Player" parent="." unique_id=1668246534 instance=ExtResource("6_player")]
 position = Vector2(40, 176)
 
@@ -78,8 +84,15 @@ position = Vector2(936, 178)
 [node name="Killzone" parent="." unique_id=1988151611 instance=ExtResource("10_killzone")]
 position = Vector2(640, 300)
 
+[node name="speedboost" parent="." unique_id=1475606079 instance=ExtResource("11_64w2a")]
+position = Vector2(590, 162)
+script = ExtResource("12_fpun6")
+
 [node name="HUD" parent="." unique_id=1259305448 instance=ExtResource("11_hud")]
 
 [node name="PauseMenu" parent="." unique_id=782692046 instance=ExtResource("12_pause")]
+
+[connection signal="body_entered" from="Placa" to="Player" method="_on_placa_body_entered"]
+[connection signal="body_entered" from="speedboost" to="speedboost" method="_on_body_entered"]
 
 [editable path="Placa"]
