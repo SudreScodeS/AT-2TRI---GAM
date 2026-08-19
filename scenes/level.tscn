@@ -2,6 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://dtmbqi8pvd1m5" path="res://resources/ground_tileset.tres" id="1_tileset"]
 [ext_resource type="Texture2D" uid="uid://bslv657lkuxlb" path="res://artes/Ambiente/Background/back.png" id="2_fundo"]
+[ext_resource type="PackedScene" uid="uid://dkj405n4rng1" path="res://scenes/arvore.tscn" id="3_arp2o"]
 [ext_resource type="Texture2D" uid="uid://jys37nbh1cxe" path="res://artes/Ambiente/Decorativos/bush.png" id="3_bush"]
 [ext_resource type="Texture2D" uid="uid://cwlij7dxjg5we" path="res://artes/Ambiente/Decorativos/rock.png" id="4_rock"]
 [ext_resource type="Texture2D" uid="uid://bap4uf5b8ahgp" path="res://artes/Ambiente/Decorativos/pine.png" id="5_pine"]
@@ -36,6 +37,9 @@ tile_set = ExtResource("1_tileset")
 [node name="Decoracao" type="Node2D" parent="." unique_id=2090714473]
 z_index = -1
 
+[node name="StaticBody2D" parent="Decoracao" unique_id=706834974 instance=ExtResource("3_arp2o")]
+position = Vector2(402, 122)
+
 [node name="Arbusto" type="Sprite2D" parent="Decoracao" unique_id=240970436]
 position = Vector2(240, 178)
 texture = ExtResource("3_bush")
@@ -49,7 +53,7 @@ position = Vector2(1200, 127)
 texture = ExtResource("5_pine")
 
 [node name="CasaNaArvore" parent="Decoracao" unique_id=961552074 instance=ExtResource("6_wc255")]
-position = Vector2(940, 121)
+position = Vector2(942, 73)
 
 [node name="Player" parent="." unique_id=1668246534 instance=ExtResource("6_player")]
 position = Vector2(40, 176)
@@ -68,6 +72,9 @@ position = Vector2(504, 118)
 
 [node name="Cereja5" parent="." unique_id=229085077 instance=ExtResource("8_cereja")]
 position = Vector2(1128, 182)
+
+[node name="Cereja6" parent="." unique_id=493337679 instance=ExtResource("8_cereja")]
+position = Vector2(940, 89)
 
 [node name="Placa" parent="." unique_id=1807670692 instance=ExtResource("7_placa")]
 position = Vector2(1200, 182)
@@ -93,6 +100,6 @@ script = ExtResource("12_fpun6")
 [node name="PauseMenu" parent="." unique_id=782692046 instance=ExtResource("12_pause")]
 
 [connection signal="body_entered" from="Placa" to="Player" method="_on_placa_body_entered"]
-[connection signal="body_entered" from="speedboost" to="speedboost" method="_on_body_entered"]
+[connection signal="body_entered" from="speedboost" to="Player" method="_on_speedboost_body_entered"]
 
 [editable path="Placa"]

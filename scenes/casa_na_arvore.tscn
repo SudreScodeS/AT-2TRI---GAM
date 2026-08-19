@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c4dadmbuamj54"]
 
 [ext_resource type="Texture2D" uid="uid://dyyvp1iiydx88" path="res://artes/Ambiente/Decorativos/tree-house.png" id="1_wwoo1"]
+[ext_resource type="Texture2D" uid="uid://bd5450sg1ftq0" path="res://artes/Ambiente/Decorativos/block-big.png" id="2_2kvma"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r4msk"]
 size = Vector2(89, 5)
@@ -13,3 +14,8 @@ texture = ExtResource("1_wwoo1")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=768096511]
 position = Vector2(-1.5, 30.5)
 shape = SubResource("RectangleShape2D_r4msk")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1080326318]
+position = Vector2(-4, 96.5)
+scale = Vector2(2.5625, 1.5312501)
+texture = ExtResource("2_2kvma")
